@@ -21,8 +21,8 @@ print(labels_set)
 # 2. Comprehensions (6 min)
 # keep only the headlines with more than 5 words. Hint: len(h.split()), plus an if at the end of the comprehension.
 
-more_than_8_words_headlines = [headline for headline in headlines if len(headline.split()) > 8]
-print(more_than_8_words_headlines)
+more_than_5_words_headlines = [headline for headline in headlines if len(headline.split()) > 5]
+print(more_than_5_words_headlines)
 
 # build {headline: number_of_characters}. The syntax is {key: value for x in items}
 
@@ -33,7 +33,7 @@ print(dict_word_count_per_headline)
 # Write clean(text: str, lower: bool = True) -> str. It strips whitespace, and it lowercases only when lower is True.
 
 def clean (text: str, lower: bool=True):
-    no_white_space_str = "".join(text.split())
+    no_white_space_str = text.strip()
     if lower:
         no_white_space_str = no_white_space_str.lower()
     return no_white_space_str
@@ -41,6 +41,7 @@ def clean (text: str, lower: bool=True):
 str_with_whitespace = " I am a genius ! "
 print(clean(str_with_whitespace))
 print(clean(str_with_whitespace, False))
+print(f"strip -->> {str_with_whitespace.strip()}")
 
 
 # Call it three ways: clean("  Hello "), clean("  Hello ", False), and clean("  Hello ", lower=False). 

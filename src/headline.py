@@ -6,10 +6,11 @@ from datetime import date
 class Headline:
     text: str
     source: str
-    label: str
     published: date = field()
+    label: str | None = None
+    
 
-    ALLOWED_LABELS: ClassVar[set[str]] = set(["positive", "negative", "neutral", None])
+    ALLOWED_LABELS: ClassVar[set[str | None]] = {"positive", "negative", "neutral", None, ""}
 
     def __post_init__(self):
         if not self.text or not self.text.strip():
@@ -18,12 +19,12 @@ class Headline:
         if self.label not in self.ALLOWED_LABELS:
             raise ValueError(f"Invalid label: {self.label}")
 
-    def word_count(self: str):
+    def word_count(self: Headline) -> int:
         return len(self.text.split())
 
     @classmethod
     def from_dict(cls, d: dict) -> Headline:
-        return cls(d["text"], d["source"], label = d.get("label") or None, published = date.fromisoformat(d["published"]))
+        return cls(d["text"], d["source"], label = d.get("label"), published = date.fromisoformat(d["published"]))
 
     
 
@@ -36,8 +37,3 @@ try:
 
 except ValueError as e:
     print(f"Failed to print headline: {e}")
-
-
-
-
-

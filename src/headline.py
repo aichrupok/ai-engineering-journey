@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import ClassVar
 from datetime import date
 
@@ -38,17 +38,3 @@ if __name__ == "__main__":
         print(f"Failed to print headline: {e}")
 
     print("=====End======")
-
-print("*************Start*************")
-
-print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-12-10", "label": "positive"}))
-print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-12-10"}))
-print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-12-10", "label": ""}))
-
-try:
-    print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-18-40"}))
-
-except ValueError as e:
-    print(f"Failed to print headline: {e}")
-
-print("*************End*************")

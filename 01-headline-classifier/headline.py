@@ -32,7 +32,27 @@ if __name__ == "__main__":
     print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-12-10", "label": ""}))
 
     try:
-        print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-18-40"}))
+        ## Bad data
+        # Empty headline
+        # print(Headline.from_dict(d={"text": "", "source": "Reuters", "published": "2026-12-10", "label": ""}))
+
+        # Bad date
+        # print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-18-40"}))
+
+        # Bad label
+        # print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": "2026-12-10", "label": "POSITIVE"}))
+
+        # Date empty
+        # print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": ""}))
+
+        # Date missing
+        # print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters"}))
+
+        # Invalid key - published_date
+        # print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published_date": "2026-12-10", "label": "positive"}))
+
+        # Invalid date
+        print(Headline.from_dict(d={"text": "Bank X beats Q3 estimates", "source": "Reuters", "published": None, "label": "positive"}))
 
     except ValueError as e:
         print(f"Failed to print headline: {e}")

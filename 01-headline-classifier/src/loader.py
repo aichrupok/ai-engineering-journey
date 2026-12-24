@@ -27,7 +27,7 @@ def load_headlines(csv_path: str | Path) -> list[Headline]:
             return headlines
         
     except FileNotFoundError as e:
-        logging.warning("CSV file not found in the path {csv_path} : {e}")
+        logging.warning(f"CSV file not found in the path {csv_path} : {e}")
         return []
     
     
@@ -35,7 +35,7 @@ def load_headlines(csv_path: str | Path) -> list[Headline]:
 if __name__ == "__main__":
 
     try:
-        csv_file = Path(__file__).resolve().parent / "data" / "headlines.csv"
+        csv_file = Path(__file__).resolve().parent.parent / "data" / "headlines.csv"
         items = load_headlines(csv_file)
         logging.info(f"Loaded {len(items)} valid headlines.\n")
          
@@ -45,6 +45,6 @@ if __name__ == "__main__":
     except ValueError as e:
         raise ValueError(f"Invalid value Error: {e}")
     except TypeError as e:
-        raise TypeError(f"ValueError : {e}")
+        raise TypeError(f"TypeError : {e}")
     except KeyError as e:
         raise KeyError(f"KeyError : {e}")

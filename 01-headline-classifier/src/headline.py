@@ -8,6 +8,7 @@ class Headline:
     source: str
     published: date
     label: str | None = None
+    predicted_label: str | None = None
     
     ALLOWED_LABELS: ClassVar[set[str | None]] = {"positive", "negative", "neutral", None}
 

@@ -3,120 +3,140 @@
     "text": "Global chipmaker raises full-year revenue forecast on strong AI server demand",
     "source": "Reuters",
     "published": "2026-12-01",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "Regional airline cuts winter flight schedule citing ongoing engine inspections",
     "source": "Bloomberg",
     "published": "2026-12-02",
-    "label": "negative"
+    "label": "negative",
+    "predicted_label": null
   },
   {
     "text": "Central bank holds benchmark interest rate steady at year-end policy meeting",
     "source": "Financial Times",
     "published": "2026-12-03",
-    "label": "neutral"
+    "label": "neutral",
+    "predicted_label": null
   },
   {
     "text": "Consumer electronics giant unveils next-generation battery with 30-hour runtime",
     "source": "TechCrunch",
     "published": "2026-12-04",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "European automakers report sharp drop in November electric vehicle registrations",
     "source": "Associated Press",
     "published": "2026-12-05",
-    "label": "negative"
+    "label": "negative",
+    "predicted_label": null
   },
   {
     "text": "Software vendor schedules annual developer conference for mid-May in Chicago",
     "source": "The Verge",
     "published": "2026-12-06",
-    "label": "neutral"
+    "label": "neutral",
+    "predicted_label": null
   },
   {
     "text": "Biotech firm receives regulatory approval for new targeted oncology therapy",
     "source": "WSJ",
     "published": "2026-12-07",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "Major shipping line warns of two-week port delays following severe winter storms",
     "source": "CNBC",
     "published": "2026-12-08",
-    "label": null
+    "label": null,
+    "predicted_label": null
   },
   {
     "text": "Retail chain expands same-day grocery delivery to forty additional metro areas",
     "source": "Reuters",
     "published": "2026-12-09",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "Cloud storage provider suffers four-hour outage affecting North American customers",
     "source": "Bloomberg",
     "published": "2026-12-10",
-    "label": "negative"
+    "label": "negative",
+    "predicted_label": null
   },
   {
     "text": "Energy ministry publishes annual report on domestic grid transmission capacity",
     "source": "Financial Times",
     "published": "2026-12-11",
-    "label": "neutral"
+    "label": "neutral",
+    "predicted_label": null
   },
   {
     "text": "Fintech startup closes Series C funding round led by institutional venture funds",
     "source": "TechCrunch",
     "published": "2026-12-12",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "Commercial real estate defaults climb as office vacancy rates hit decade high",
     "source": "WSJ",
     "published": "2026-12-13",
-    "label": "negative"
+    "label": "negative",
+    "predicted_label": null
   },
   {
     "text": "Telecom operator announces board succession plan ahead of spring shareholder vote",
     "source": "Reuters",
     "published": "2026-12-14",
-    "label": null
+    "label": null,
+    "predicted_label": null
   },
   {
     "text": "Renewable energy developer signs twenty-year solar power purchase agreement",
     "source": "Bloomberg",
     "published": "2026-12-15",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "Beverage maker recalls select sparkling water batches over packaging defect",
     "source": "Associated Press",
     "published": "2026-12-15",
-    "label": "negative"
+    "label": "negative",
+    "predicted_label": null
   },
   {
     "text": "National statistics agency updates consumer price index basket weights for 2027",
     "source": "Financial Times",
     "published": "2026-12-16",
-    "label": "neutral"
+    "label": "neutral",
+    "predicted_label": null
   },
   {
     "text": "Logistics operator boosts quarterly dividend by twelve percent after record volume",
     "source": "CNBC",
     "published": "2026-12-16",
-    "label": "positive"
+    "label": "positive",
+    "predicted_label": null
   },
   {
     "text": "Copper mining group lowers production guidance after labor strike halts operations",
     "source": "Reuters",
     "published": "2026-12-17",
-    "label": "negative"
+    "label": "negative",
+    "predicted_label": null
   },
   {
     "text": "Semiconductor equipment supplier opens new calibration facility in Austin",
     "source": "WSJ",
     "published": "2026-12-17",
-    "label": null
+    "label": null,
+    "predicted_label": null
   }
 ]

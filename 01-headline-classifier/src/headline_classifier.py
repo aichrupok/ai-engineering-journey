@@ -20,7 +20,7 @@ def classify_headline (headline: Headline | None = None) -> str:
             return None
         
         headline_text = headline.text
-        instruction_text = "Classify this headline and please return a json message only with no explanation. The label value in the json can be positive or negative or nuetral. The json format would be - {\"label\": \"positive\"}. The headline is - "
+        instruction_text = "Classify this headline and please return a json message only with no explanation. The label value in the json can be positive or negative or neutral. The json format would be - {\"label\": \"positive\"}. The headline is - "
 
         prompt_text = instruction_text + headline_text
 
@@ -55,9 +55,9 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
 
                 predicted_label_json = classify_headline(headline)
 
-                if not predicted_label_json or isinstance(predicted_label_json, str) and not predicted_label_json.strip():
+                if not predicted_label_json or (isinstance(predicted_label_json, str) and not predicted_label_json.strip()):
                     logging.warning(f"Error: No or invalid predicted label returned for headline. headline-text: {headline.text}, predicted-label: {predicted_label_json}")
-                    return cloned_headlines
+                    continue
 
                 predicted_label_dict = json.loads(predicted_label_json)
 
@@ -65,11 +65,11 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
 
                 headline.predicted_label = predicted_label
             except json.JSONDecodeError as e:
-                logging.error("Error: Invalid json: Headline: {headline}, predicted_label_json: {predicted_label_json}")
+                logging.error(f"Error: Invalid json: Headline: {headline}, predicted_label_json: {predicted_label_json}")
                 # If the JSON doesn't parse, or the label is missing or isn't one of the three, leave predicted_label as None and continue.
                 predicted_label = None
             except ValueError as e:
-                logging.error("Error: Invalid value detected. Headline: {headline}, predicted_label: {predicted_label}, {e}")
+                logging.error(f"Error: Invalid value detected. Headline: {headline}, predicted_label: {predicted_label}, {e}")
 
     except ValueError as e:
         raise ValueError(f"Error: Invalid value. {e}")
@@ -77,6 +77,8 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
     return cloned_headlines
 
 def headline_classify_accuracy(headlines: list[Headline], mismatch_headlines: list[Headline]) -> int:
+
+    headlines = [headline for headline in headlines if headline.label or (isinstance(headline.label, str) and headline.label.strip())]
 
     return (len(headlines) - len (mismatch_headlines)) / len(headlines)
 

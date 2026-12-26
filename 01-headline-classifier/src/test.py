@@ -19,7 +19,7 @@ if __name__ == "__main__":
         logging.warning(f"Length of headlines: {len(headlines)}")
         save_json(headlines, json_path)
         headlines = classify_headlines(headlines)
-        mismatch_label_headline = [headline for headline in headlines if headline.label != headline.predicted_label]
+        mismatch_label_headline = [headline for headline in headlines if (headline.label or (isinstance(headline.label, str) and headline.label.strip())) and headline.label != headline.predicted_label]
         logging.info(f"mismatch_label_headline: {mismatch_label_headline}")
 
         logging.info(f"accuracy in %: {headline_classify_accuracy(headlines=headlines, mismatch_headlines=mismatch_label_headline) * 100}")

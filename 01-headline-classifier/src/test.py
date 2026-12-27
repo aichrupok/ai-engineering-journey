@@ -17,10 +17,10 @@ if __name__ == "__main__":
         logging.warning(f"csv_file_path: {csv_file_path}")
         headlines : list[Headline] = loader.load_headlines(csv_file_path)
         logging.warning(f"Length of headlines: {len(headlines)}")
-        save_json(headlines, json_path)
         headlines = classify_headlines(headlines)
+        save_json(headlines, json_path)
         mismatch_label_headline = [headline for headline in headlines if (headline.label or (isinstance(headline.label, str) and headline.label.strip())) and headline.label != headline.predicted_label]
-        logging.info(f"mismatch_label_headline: {mismatch_label_headline}")
+        logging.info(f"Printing each mismatch-label headlines: {mismatch_label_headline}")
 
         logging.info(f"accuracy in %: {headline_classify_accuracy(headlines=headlines, mismatch_headlines=mismatch_label_headline) * 100}")
         

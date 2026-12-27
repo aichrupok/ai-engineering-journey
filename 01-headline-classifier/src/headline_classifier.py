@@ -66,7 +66,7 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
         for headline in cloned_headlines:
 
             try:
-
+                predicted_label = None
                 predicted_label_json = classify_headline(headline)
 
                 if not predicted_label_json or (
@@ -79,8 +79,9 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
                     continue
 
                 predicted_label_dict = json.loads(predicted_label_json)
-
-                predicted_label = predicted_label_dict["label"]
+                response_label = predicted_label_dict["label"]
+                
+                predicted_label = response_label if response_label in headline.ALLOWED_LABELS else None
 
                 headline.predicted_label = predicted_label
             except json.JSONDecodeError as e:
@@ -97,6 +98,8 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
                 logging.error(
                     f"Error: Invalid type detected. Headline: {headline}, predicted_label: {predicted_label}, {e}"
                 )
+            except KeyError as e:
+                logging.error(f"Error: Invalid key. {e}")
 
     except ValueError as e:
         raise ValueError(f"Error: Invalid value. {e}")

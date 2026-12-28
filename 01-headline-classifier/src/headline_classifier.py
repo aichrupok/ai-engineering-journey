@@ -82,10 +82,15 @@ def classify_headlines(headlines: list[Headline] | None = None) -> list[Headline
                 response_label = predicted_label_dict["label"]
 
                 if response_label not in headline.ALLOWED_LABELS:
-                    logging.info(f"Error. Invalid response {response_label}")
+                    logging.warning(
+                        f"Error. Invalid response {response_label} for the headline: {headline.text}"
+                    )
 
-                
-                predicted_label = response_label if response_label in headline.ALLOWED_LABELS else None
+                predicted_label = (
+                    response_label
+                    if response_label in headline.ALLOWED_LABELS
+                    else None
+                )
 
                 headline.predicted_label = predicted_label
             except json.JSONDecodeError as e:

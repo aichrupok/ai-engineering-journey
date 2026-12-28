@@ -6,7 +6,7 @@ rows with an existing sentiment label, it also reports classification accuracy.
 
 ## Requirements
 
-- Python 3.14.11 or later
+- Python 3.14 or later
 - An Anthropic API key with access to the `claude-sonnet-4-6` model
 
 ## Setup

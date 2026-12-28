@@ -83,3 +83,15 @@ run. Each entry contains the input fields and a `predicted_label` field:
   "predicted_label": "neutral"
 }
 ```
+
+## Current results and next step
+
+The current sample run classified all 23 valid headlines. It correctly
+classified **20/20 labeled headlines**; the **3 unlabeled rows are excluded**
+from the accuracy score because they have no reference labels to compare
+against.
+
+This is a small, easy test set, so the result is only an initial baseline and
+does not demonstrate reliable performance on more challenging data. The next
+step is to evaluate the classifier on a larger set of harder headlines,
+including ambiguous and nuanced examples.

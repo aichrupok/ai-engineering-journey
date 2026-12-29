@@ -52,6 +52,6 @@ def classify(client : Anthropic, text: str) -> str | None:
     actual_label = parse_label(message.content[0].text)
 
     if not actual_label:
-        logging.warning(f"Error. Some issue encountered while classifying the headline {text}. Response received: {actual_label}")
+        logging.warning(f"Error. Some issue encountered while classifying the headline {text}. Response received: None")
 
     return actual_label

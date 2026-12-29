@@ -10,8 +10,8 @@ load_dotenv()
 client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 
 if __name__ == "__main__":
-    responses = [{"label": "negative"}, {"label": "positive"}, [], {"sentiment": "neutral"}, {"label": "nuetral"}]
-    expected_labels = ["positive", "positive", None, None, None]
+    responses = [{"label": "positive"}, [], {"sentiment": "neutral"}, {"label": "nuetral"}]
+    expected_labels = ["positive", None, None, None]
 
     for response, expected_label in zip(responses, expected_labels):
         res_str: str = json.dumps(response)

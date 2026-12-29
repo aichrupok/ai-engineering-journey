@@ -32,7 +32,7 @@ def parse_label(raw:str) -> str | None:
 def classify(client : Anthropic, text: str) -> str | None:
 
     if not client or not text.strip():
-        logging.warning(f"Invalid request for the headline {text} and anthropic client {client}")
+        logging.warning(f"Invalid request for the headline - {text}; and anthropic client {client}")
         return None
 
     message =  client.messages.create(

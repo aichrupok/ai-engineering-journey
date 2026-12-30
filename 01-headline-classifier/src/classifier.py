@@ -10,8 +10,14 @@ def parse_label(raw: str) -> str | None:
 
         raw_processed = process_response(raw)
 
-        if not raw_processed or not isinstance(raw_processed, str) or not raw_processed.strip():
-            logging.warning(f"Error. Invalid json response to parse. json: {raw_processed}")
+        if (
+            not raw_processed
+            or not isinstance(raw_processed, str)
+            or not raw_processed.strip()
+        ):
+            logging.warning(
+                f"Error. Invalid json response to parse. json: {raw_processed}"
+            )
             return predict_label
 
         response_obj = json.loads(raw_processed)
@@ -24,9 +30,13 @@ def parse_label(raw: str) -> str | None:
         return response_label
 
     except json.JSONDecodeError as e:
-        logging.warning(f"Error: JSON parse failed for the json response: {raw_processed}. {e}")
+        logging.warning(
+            f"Error: JSON parse failed for the json response: {raw_processed}. {e}"
+        )
     except TypeError as e:
-        logging.warning(f"Error. Invalid request type for the json response {raw_processed}. {e}")
+        logging.warning(
+            f"Error. Invalid request type for the json response {raw_processed}. {e}"
+        )
     except KeyError as e:
         logging.warning(
             f"Error. Invalid key in response for the json response: {raw_processed}. Response: {response_obj}. {e}"
@@ -58,7 +68,7 @@ def classify(client: Anthropic, text: str) -> str | None:
 
     if not actual_label:
         logging.warning(
-            f"Error. Some issue encountered while classifying the headline {text}. Response received: None"
+            f"Error. Some issue encountered while classifying the headline {text}. Response received: {actual_label}"
         )
 
     return actual_label
@@ -72,13 +82,20 @@ def process_response(response: str) -> str:
         logging.warning(f"response received for processing is empty or None")
         return response
 
-    prefix_fence = "```json"
+    prefix_fence = "```"
+    prefix_json = "json"
     suffix_fence = "```"
 
     processed_response = (
-        response.strip().removeprefix(prefix_fence).removesuffix(suffix_fence).strip()
+        response.strip()
+        .removeprefix(prefix_fence)
+        .removeprefix(prefix_json)
+        .removesuffix(suffix_fence)
+        .strip()
     )
 
-    logging.info(f"Processed response for the response: {response} is {processed_response}")
+    logging.info(
+        f"Processed response for the response: {response} is {processed_response}"
+    )
 
     return processed_response

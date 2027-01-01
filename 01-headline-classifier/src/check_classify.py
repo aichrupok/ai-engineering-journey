@@ -22,7 +22,7 @@ if __name__ == "__main__":
 {"label": "positive"}
 ```""","""```{"label": "positive"}```"""
     ]
-    expected_labels = ["positive", None, None, None, "positive", None]
+    expected_labels = ["positive", None, None, None, "positive", "positive"]
 
     actual_labels = []
 

@@ -106,9 +106,9 @@ def process_response(response: str) -> str:
     return processed_response
 
 
-def classify_all(client : Anthropic, texts: list[str]) -> list[str | None]:
+def classify_all(client: Anthropic, texts: list[str]) -> list[str | None]:
 
-    classify_all_response : list[str | None] = []
+    classify_all_response: list[str | None] = []
 
     for headline in texts:
 
@@ -117,36 +117,50 @@ def classify_all(client : Anthropic, texts: list[str]) -> list[str | None]:
             logging.info(f"text: {headline} :: response: {classify_response}")
             classify_all_response.append(classify_response)
 
-        # Fatal errors: stop processing - 401, 403
+        # Fatal errors: stop processing - 401, 403 - Stopping as it would need investigation
         except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
             logging.error(f"Fatal API error :: {e}")
             raise e
 
         # Bad requests require inspection - 400
-        except (anthropic.BadRequestError) as e: 
-            logging.error(f"Error. Bad request raised for the headline: {headline} : {e}")
+        except anthropic.BadRequestError as e:
+            logging.error(
+                f"Error. Bad request raised for the headline: {headline} : {e}"
+            )
             classify_all_response.append(None)
             # Not stopping because it would be caused becasuse of some specific headlines, not for others
             continue
 
         # Transient errors: SDK retries first - 429, 500
-        except (anthropic.RateLimitError,
-                anthropic.InternalServerError,
-                anthropic.APIConnectionError) as e:
-            logging.error(f"API unavailable after retries for the headlines: {headline}. Error: {e}")
+        except (
+            anthropic.RateLimitError,
+            anthropic.InternalServerError,
+            anthropic.APIConnectionError,
+        ) as e:
+            logging.error(
+                f"API unavailable after retries for the headlines: {headline}. Error: {e}"
+            )
             classify_all_response.append(None)
             continue
 
         # Invalid input: skip current headline - 413, 422
-        except (anthropic.RequestTooLargeError, anthropic.UnprocessableEntityError) as e:
+        except (
+            anthropic.RequestTooLargeError,
+            anthropic.UnprocessableEntityError,
+        ) as e:
             logging.error(f"Error. Skipping headline: {headline}. {e}")
             classify_all_response.append(None)
             continue
 
         except anthropic.APIStatusError as e:
-            logging.error(f"API status error for the status : {e.status_code}. {e}")
-            raise e
+            if e.status_code in [408, 409]:
+                logging.error(
+                    f"API status error for the headline - {headline}, status:- {e.status_code}. {e}"
+                )
+                classify_all_response.append(None)
+                continue
+            else:
+                logging.error(f"API status error for the status : {e.status_code}. {e}")
+                raise e
 
     return classify_all_response
-
-

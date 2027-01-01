@@ -124,8 +124,10 @@ def classify_all(client : Anthropic, texts: list[str]) -> list[str | None]:
 
         # Bad requests require inspection - 400
         except (anthropic.BadRequestError) as e: 
-            logging.error(f"Error. Bad request : {e}")
-            raise e
+            logging.error(f"Error. Bad request raised for the headline: {headline} : {e}")
+            classify_all_response.append(None)
+            # Not stopping because it would be caused becasuse of some specific headlines, not for others
+            continue
 
         # Transient errors: SDK retries first - 429, 500
         except (anthropic.RateLimitError,

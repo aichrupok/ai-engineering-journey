@@ -20,7 +20,7 @@ if __name__ == "__main__":
         """{"label": "nuetral"}""",
         """```json
 {"label": "positive"}
-```""","""```"""
+```""","""```{"label": "positive"}```"""
     ]
     expected_labels = ["positive", None, None, None, "positive", None]
 

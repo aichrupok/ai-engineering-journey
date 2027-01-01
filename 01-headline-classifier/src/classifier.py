@@ -131,7 +131,7 @@ def classify_all(client : Anthropic, texts: list[str]) -> list[str | None]:
         except (anthropic.RateLimitError,
                 anthropic.InternalServerError,
                 anthropic.APIConnectionError) as e:
-            logging.error(f"API unavailable after retries. Error: {e}")
+            logging.error(f"API unavailable after retries for the headlines: {headline}. Error: {e}")
             classify_all_response.append(None)
             continue
 
@@ -140,6 +140,10 @@ def classify_all(client : Anthropic, texts: list[str]) -> list[str | None]:
             logging.error(f"Error. Skipping headline: {headline}. {e}")
             classify_all_response.append(None)
             continue
+
+        except anthropic.APIStatusError as e:
+            logging.error(f"API status error for the status : {e.status_code}. {e}")
+            raise e
 
     return classify_all_response
 

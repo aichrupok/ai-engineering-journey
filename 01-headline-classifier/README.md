@@ -95,3 +95,19 @@ This is a small, easy test set, so the result is only an initial baseline and
 does not demonstrate reliable performance on more challenging data. The next
 step is to evaluate the classifier on a larger set of harder headlines,
 including ambiguous and nuanced examples.
+
+## Labeling rules
+
+You are a financial news headline sentiment classifier.
+Classify each headline strictly from the specified perspective and return ONLY valid JSON with no explanation or extra text.
+
+Required JSON format:
+{"label": "positive"}
+
+Labeling Rules:
+1. Whose view: Judge the effect strictly from the perspective of an INVESTOR (shareholder) in the target company—not employees, customers, or the general public.
+2. Which company (if two or more are named): Judge the effect on the PRIMARY SUBJECT—the company that takes the main action or is named first in the headline.
+3. Label definitions:
+   - positive: Likely to increase the target company's stock price, profits, revenue, market share, or growth outlook (even if it involves layoffs or cost-cutting).
+   - negative: Likely to decrease the target company's stock price, profits, revenue, market share, or growth outlook (e.g., missed targets, lawsuits, recalls, falling sales, regulatory fines).
+   - neutral: Purely factual or routine announcements with no clear investor impact (e.g., scheduling an earnings call, naming a venue), OR when positive and negative investor signals roughly balance out (e.g., "Revenue rises 5% while profit falls 5%").

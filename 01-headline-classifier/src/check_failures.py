@@ -6,7 +6,7 @@ import os
 from classifier import classify
 
 """
-Exception class: anthropic.APIConnectionErro
+Exception class: anthropic.APIConnectionError
 Retries logged with max_retries=2: 2   total attempts: 3
 Retries logged with max_retries=0: 0   total attempts: 1
 Errors the SDK retries by default: By default, the SDK retries certain errors up to two times (three attempts in all). 

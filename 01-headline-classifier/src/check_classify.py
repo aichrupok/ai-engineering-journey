@@ -37,6 +37,6 @@ if __name__ == "__main__":
             expected_label == actual_label
         ), f"{expected_label} and {actual_label} not matched."
 
-    label = classify(client, "Global chipmaker raises full-year revenue forecast on strong AI server demand")
+    label = classify(client, "Bank Y profit rises 10% but it cuts its outlook for next year")
     actual_labels.append(label)
     logging.info(f"label:::: {actual_labels}")

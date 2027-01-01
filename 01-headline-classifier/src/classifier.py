@@ -3,6 +3,19 @@ import anthropic
 from anthropic import Anthropic
 import logging
 
+SYSTEM_PROMPT = """You are a financial news headline sentiment classifier.
+Classify each headline strictly from the specified perspective and return ONLY valid JSON with no explanation or extra text.
+
+Required JSON format:
+{"label": "positive"}
+
+Labeling Rules:
+1. Whose view: Judge the effect strictly from the perspective of an INVESTOR (shareholder) in the target company—not employees, customers, or the general public.
+2. Which company (if two or more are named): Judge the effect on the PRIMARY SUBJECT—the company that takes the main action or is named first in the headline.
+3. Label definitions:
+   - positive: Likely to increase the target company's stock price, profits, revenue, market share, or growth outlook (even if it involves layoffs or cost-cutting).
+   - negative: Likely to decrease the target company's stock price, profits, revenue, market share, or growth outlook (e.g., missed targets, lawsuits, recalls, falling sales, regulatory fines).
+   - neutral: Purely factual or routine announcements with no clear investor impact (e.g., scheduling an earnings call, naming a venue), OR when positive and negative investor signals roughly balance out (e.g., "Revenue rises 5% while profit falls 5%")."""
 
 def parse_label(raw: str) -> str | None:
     try:
@@ -59,11 +72,7 @@ def classify(client: Anthropic, text: str) -> str | None:
         return None
 
     message = client.messages.create(
-        system='Classify the headline and return in JSON format only with the only valid key - "label" '
-        "and the valid values for the label would be positive, negative, neutral. "
-        "positive - conveys praise, improvement, happiness, increase in goodness, decrease in badness "
-        "negative - conveys degrowth, infamous, or sadness, opposite of any postive feeling. "
-        "neutral - conveys neutral facts",
+        system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": text}],
         max_tokens=1024,
         model="claude-sonnet-4-6",

@@ -1,4 +1,5 @@
 import json
+import anthropic
 from anthropic import Anthropic
 import logging
 
@@ -47,6 +48,10 @@ def parse_label(raw: str) -> str | None:
 
 def classify(client: Anthropic, text: str) -> str | None:
 
+    logging.info(f"Request received to classify the text: {text}")
+
+    actual_label = None
+
     if not client or not text.strip():
         logging.warning(
             f"Invalid request for the headline - {text}; and anthropic client {client}"
@@ -68,7 +73,7 @@ def classify(client: Anthropic, text: str) -> str | None:
 
     if not actual_label:
         logging.warning(
-            f"Error. Some issue encountered while classifying the headline {text}. Response received: {actual_label}"
+            f"Error. Some issue encountered while classifying the headline {text}. Response received: {message.content[0].text}"
         )
 
     return actual_label
@@ -99,3 +104,43 @@ def process_response(response: str) -> str:
     )
 
     return processed_response
+
+
+def classify_all(client : Anthropic, texts: list[str]) -> list[str | None]:
+
+    classify_all_response : list[str | None] = []
+
+    for headline in texts:
+
+        try:
+            classify_response = classify(client, headline)
+            logging.info(f"text: {headline} :: response: {classify_response}")
+            classify_all_response.append(classify_response)
+
+        # Fatal errors: stop processing - 401, 403
+        except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
+            logging.error(f"Fatal API error :: {e}")
+            raise e
+
+        # Bad requests require inspection - 400
+        except (anthropic.BadRequestError) as e: 
+            logging.error(f"Error. Bad request : {e}")
+            raise e
+
+        # Transient errors: SDK retries first - 429, 500
+        except (anthropic.RateLimitError,
+                anthropic.InternalServerError,
+                anthropic.APIConnectionError) as e:
+            logging.error(f"API unavailable after retries. Error: {e}")
+            classify_all_response.append(None)
+            continue
+
+        # Invalid input: skip current headline - 413, 422
+        except (anthropic.RequestTooLargeError, anthropic.UnprocessableEntityError) as e:
+            logging.error(f"Error. Skipping headline: {headline}. {e}")
+            classify_all_response.append(None)
+            continue
+
+    return classify_all_response
+
+
